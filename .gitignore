@@ -1,0 +1,5 @@
+.idea
+.vscode
+.env
+Dockerfile
+docker-compose.yml

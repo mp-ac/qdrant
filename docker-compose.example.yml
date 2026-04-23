@@ -1,0 +1,32 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:dev
+    container_name: qdrant
+    restart: unless-stopped
+    environment:
+        QDRANT__SERVICE__API_KEY: ${QDRANT__SERVICE__API_KEY}
+    ports:
+      - "6333:6333" # REST API (ingestao/consulta)
+      - "6334:6334" # gRPC API
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/readyz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  qdrant_storage:
+
+networks:
+  proxy:
+    external: true
