@@ -6,6 +6,7 @@ services:
     environment:
         QDRANT__SERVICE__API_KEY: ${QDRANT__SERVICE__API_KEY}
         QDRANT__SERVICE__JWT_RBAC: ${QDRANT__SERVICE__JWT_RBAC}
+        QDRANT__TELEMETRY_DISABLED: "true"
     ports:
       - "6333:6333" # REST API (ingestao/consulta)
       - "6334:6334" # gRPC API
